@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaan Shoes | Catálogo Oficial</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía Urbana (Anton para títulos grandes + Space Grotesk para lectura limpia y legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Iconos de Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/thin/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        urban: ['Anton', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#000000',
+                            pink: '#DEC5C8',
+                            pinkDark: '#cbb0b3',
+                            pinkLight: '#efe3e5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body, button, input, select, textarea {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-urban {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Space Grotesk, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-3\.5{left:0.875rem}.left-4{left:1rem}.left-8{left:2rem}.right-20{right:5rem}.right-6{right:1.5rem}.top-0{top:0px}.top-1\/2{top:50%}.top-20{top:5rem}.top-8{top:2rem}.top-3\.5{top:0.875rem}.bottom-3{bottom:0.75rem}.right-3{right:0.75rem}.z-0{z-index:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-8{margin-left:2rem;margin-right:2rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-14{height:3.5rem}.h-20{height:5rem}.h-64{height:16rem}.h-full{height:100%}.min-h-\[calc\(100vh-5rem\)\]{min-height:calc(100vh - 5rem)}.w-14{width:3.5rem}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[\#DEC5C8\]{--tw-border-opacity:1;border-color:rgb(222 197 200 / var(--tw-border-opacity, 1))}.border-\[\#DEC5C8\]\/40{border-color:rgb(222 197 200 / 0.4)}.border-\[\#DEC5C8\]\/70{border-color:rgb(222 197 200 / 0.7)}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.border-black\/15{border-color:rgb(0 0 0 / 0.15)}.border-black\/20{border-color:rgb(0 0 0 / 0.2)}.border-black\/25{border-color:rgb(0 0 0 / 0.25)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/40{border-color:rgb(255 255 255 / 0.4)}.bg-\[\#25D366\]{--tw-bg-opacity:1;background-color:rgb(37 211 102 / var(--tw-bg-opacity, 1))}.bg-\[\#DEC5C8\]{--tw-bg-opacity:1;background-color:rgb(222 197 200 / var(--tw-bg-opacity, 1))}.bg-\[\#DEC5C8\]\/95{background-color:rgb(222 197 200 / 0.95)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23 / var(--tw-bg-opacity, 1))}.bg-neutral-950{--tw-bg-opacity:1;background-color:rgb(10 10 10 / var(--tw-bg-opacity, 1))}.bg-red-500\/20{background-color:rgb(239 68 68 / 0.2)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-neutral-800{--tw-bg-opacity:1;background-color:rgb(38 38 38 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-black\/60{--tw-gradient-from:rgb(0 0 0 / 0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-black\/40{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(0 0 0 / 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-black{--tw-gradient-to:#000 var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-12{padding-top:3rem;padding-bottom:3rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pb-8{padding-bottom:2rem}.pl-10{padding-left:2.5rem}.pl-11{padding-left:2.75rem}.pr-4{padding-right:1rem}.pt-14{padding-top:3.5rem}.pt-8{padding-top:2rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.font-urban{font-family:Anton, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[0\.92\]{line-height:0.92}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-normal{letter-spacing:0em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#25D366\]{--tw-text-opacity:1;color:rgb(37 211 102 / var(--tw-text-opacity, 1))}.text-\[\#DEC5C8\]{--tw-text-opacity:1;color:rgb(222 197 200 / var(--tw-text-opacity, 1))}.text-\[\#DEC5C8\]\/70{color:rgb(222 197 200 / 0.7)}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-black\/60{color:rgb(0 0 0 / 0.6)}.text-black\/65{color:rgb(0 0 0 / 0.65)}.text-black\/70{color:rgb(0 0 0 / 0.7)}.text-black\/75{color:rgb(0 0 0 / 0.75)}.text-black\/80{color:rgb(0 0 0 / 0.8)}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/60{color:rgb(255 255 255 / 0.6)}.text-white\/70{color:rgb(255 255 255 / 0.7)}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-65{opacity:0.65}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[\#DEC5C8\]\/20{--tw-shadow-color:rgb(222 197 200 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.drop-shadow-\[0_4px_20px_rgba\(222\2c 197\2c 200\2c 0\.25\)\]{--tw-drop-shadow:drop-shadow(0 4px 20px rgba(222,197,200,0.25));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_6px_24px_rgba\(0\2c 0\2c 0\2c 0\.9\)\]{--tw-drop-shadow:drop-shadow(0 6px 24px rgba(0,0,0,0.9));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-1000{transition-duration:1000ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-\[\#DEC5C8\] *::selection{--tw-bg-opacity:1;background-color:rgb(222 197 200 / var(--tw-bg-opacity, 1))}.selection\:text-black *::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#DEC5C8\]::selection{--tw-bg-opacity:1;background-color:rgb(222 197 200 / var(--tw-bg-opacity, 1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.placeholder\:text-black\/50::placeholder{color:rgb(0 0 0 / 0.5)}.hover\:-translate-y-1\.5:hover{--tw-translate-y:-0.375rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#DEC5C8\]:hover{--tw-border-opacity:1;border-color:rgb(222 197 200 / var(--tw-border-opacity, 1))}.hover\:border-black:hover{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#20bd5a\]:hover{--tw-bg-opacity:1;background-color:rgb(32 189 90 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DEC5C8\]:hover{--tw-bg-opacity:1;background-color:rgb(222 197 200 / var(--tw-bg-opacity, 1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.hover\:bg-neutral-800:hover{--tw-bg-opacity:1;background-color:rgb(38 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-neutral-900:hover{--tw-bg-opacity:1;background-color:rgb(23 23 23 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500\/30:hover{background-color:rgb(239 68 68 / 0.3)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#DEC5C8\]:hover{--tw-text-opacity:1;color:rgb(222 197 200 / var(--tw-text-opacity, 1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.hover\:opacity-70:hover{opacity:0.7}.focus\:border-black:focus{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:mt-2{margin-top:0.5rem}.sm\:h-16{height:4rem}.sm\:w-16{width:4rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-8{gap:2rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-9xl{font-size:8rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:h-72{height:18rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:pb-0{padding-bottom:0px}.md\:text-\[10\.5rem\]{font-size:10.5rem}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-black text-white antialiased selection:bg-[#DEC5C8] selection:text-black">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN FIJA                                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#DEC5C8]/95 backdrop-blur-md border-b border-black/15 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Nombre de la marca JAAN SHOES -->
+                <div class="flex items-center cursor-pointer" onclick="resetFilters()">
+                    <span class="font-urban text-2xl sm:text-3xl tracking-wider uppercase text-black">
+                        Jaan Shoes
+                    </span>
+                </div>
+
+                <!-- Barra de búsqueda (Desktop - Siempre disponible) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-black/60 text-lg"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar por referencia..." class="w-full pl-11 pr-4 py-2.5 bg-white/80 border border-black/25 focus:bg-white focus:border-black rounded-full text-sm font-semibold text-black placeholder:text-black/50 transition-all outline-none" oninput="handleSearch(this.value)">
+                    </div>
+                </div>
+
+                <!-- Detalle de letras JS (Doble clic para abrir tu Modo Edición privado) -->
+                <div class="flex items-center">
+                    <div ondblclick="promptAdminAccess()" title="Doble clic para editar fotos" class="px-3.5 py-2 bg-black text-[#DEC5C8] font-urban text-lg rounded-xl shadow-md flex items-center justify-center cursor-pointer select-none">
+                        JS
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de búsqueda (Móvil - Siempre visible) -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-black/60"></i>
+                    <input type="text" id="searchInputMobile" placeholder="Buscar por referencia..." class="w-full pl-10 pr-4 py-2 bg-white/85 border border-black/25 rounded-full text-sm font-semibold text-black placeholder:text-black/50 outline-none focus:bg-white" oninput="handleSearch(this.value)">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1 (PORTADA / HERO): IMAGEN DE FONDO MÁS VISIBLE + TÍTULO URBANO-->
+    <!-- ===================================================================== -->
+    <section class="bg-black text-white relative overflow-hidden min-h-[calc(100vh-5rem)] flex items-center justify-center">
+        
+        <!-- IMAGEN DE FONDO (Más visible para destacar el árbol y los zapatos) -->
+        <div class="absolute inset-0 z-0">
+            <img id="heroBgImage" src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&amp;fit=crop&amp;w=1920&amp;q=80" onerror="this.src='https://placehold.co/1920x1080/000000/DEC5C8?text=JAAN+SHOES'" alt="Fondo Jaan Shoes" class="w-full h-full object-cover opacity-65 scale-100 transition-transform duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center text-center w-full">
+            
+            <!-- TÍTULO PRINCIPAL EN TIPOGRAFÍA URBANA -->
+            <div class="mb-10 select-none">
+                <h1 class="font-urban font-normal text-7xl sm:text-9xl md:text-[10.5rem] uppercase tracking-normal leading-[0.92] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]">
+                    JAAN
+                    <span class="block text-[#DEC5C8] tracking-wide mt-1 sm:mt-2 drop-shadow-[0_4px_20px_rgba(222,197,200,0.25)]">
+                        SHOES
+                    </span>
+                </h1>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN: CATÁLOGO Y LOS DOS NÚMEROS DE CONTACTO -->
+            <div class="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center w-full sm:w-auto">
+                <a href="#catalogo" class="w-full sm:w-auto bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase tracking-wider px-8 py-4 rounded-2xl transition-all hover:scale-105 active:scale-95 text-sm sm:text-base shadow-lg shadow-[#DEC5C8]/20 flex items-center justify-center gap-2">
+                    <span>Ver Catálogo</span>
+                    <i class="ph-bold ph-arrow-down-right text-lg"></i>
+                </a>
+
+                <a href="https://wa.me/573203065284" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-black/80 hover:bg-neutral-900 text-[#DEC5C8] font-bold uppercase tracking-wider px-7 py-4 rounded-2xl border-2 border-[#DEC5C8]/70 transition-all hover:border-[#DEC5C8] flex items-center justify-center gap-2.5 text-sm sm:text-base backdrop-blur-xs">
+                    <i class="ph-bold ph-whatsapp-logo text-[#25D366] text-xl"></i>
+                    <span>320 306 5284</span>
+                </a>
+
+                <a href="https://wa.me/573507948884" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-black/80 hover:bg-neutral-900 text-white font-bold uppercase tracking-wider px-7 py-4 rounded-2xl border-2 border-white/40 transition-all hover:border-[#DEC5C8] hover:text-[#DEC5C8] flex items-center justify-center gap-2.5 text-sm sm:text-base backdrop-blur-xs">
+                    <i class="ph-bold ph-whatsapp-logo text-[#25D366] text-xl"></i>
+                    <span>350 794 8884</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: ENCABEZADO DEL CATÁLOGO Y FILTROS (TODOS, MUJER, HOMBRE)   -->
+    <!-- ===================================================================== -->
+    <section id="catalogo" class="bg-[#DEC5C8] text-black pt-14 pb-8 border-b border-black/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-black/65">Colección Oficial</span>
+                    <h2 class="font-urban text-4xl sm:text-5xl uppercase tracking-wide text-black mt-1">Catálogo</h2>
+                    <p id="productCount" class="text-black/80 font-semibold text-sm mt-1">Mostrando 19 referencias</p>
+                </div>
+
+                <!-- Botones de Categoría: ÚNICAMENTE Todos, Mujer y Hombre -->
+                <div class="flex items-center gap-2.5 overflow-x-auto pb-2 md:pb-0" id="categoryFilters">
+                    <button onclick="filterCategory('Todos')" class="category-btn active bg-black text-[#DEC5C8] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-sm">
+                        Todos
+                    </button>
+                    <button onclick="filterCategory('Mujer')" class="category-btn bg-white/70 text-black hover:bg-black hover:text-[#DEC5C8] border border-black/20 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all">
+                        Mujer
+                    </button>
+                    <button onclick="filterCategory('Hombre')" class="category-btn bg-white/70 text-black hover:bg-black hover:text-[#DEC5C8] border border-black/20 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all">
+                        Hombre
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE ADMINISTRACIÓN PRIVADA (SOLO VISIBLE CON TU CONTRASEÑA)       -->
+    <!-- ===================================================================== -->
+    <div id="adminBar" class="bg-neutral-950 text-[#DEC5C8] border-b-2 border-[#DEC5C8] py-4 px-4 sticky top-20 z-30 shadow-2xl hidden">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-[#DEC5C8] text-black text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg">Modo Edición</span>
+                <p class="text-xs sm:text-sm text-white/90 font-medium">Sube tus fotos desde la galería y luego descarga tu página lista.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <label class="cursor-pointer bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
+                    <i class="ph-bold ph-image text-base text-[#DEC5C8]"></i>
+                    <span>Foto Portada</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadHeroImage(event)">
+                </label>
+                <button onclick="openNewProductForm()" class="bg-[#DEC5C8] hover:bg-white text-black text-xs font-bold uppercase px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
+                    <i class="ph-bold ph-plus-circle text-base"></i>
+                    <span>Nueva Referencia</span>
+                </button>
+                <button onclick="exportUpdatedHTML()" class="bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-extrabold uppercase px-4 py-2.5 rounded-xl transition-colors flex items-center gap-1.5 shadow-lg">
+                    <i class="ph-bold ph-download-simple text-base"></i>
+                    <span>Guardar y Descargar Web</span>
+                </button>
+                <button onclick="exitAdminMode()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold uppercase px-3 py-2.5 rounded-xl transition-colors">
+                    Salir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Acceso Privado (Contraseña) -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-[#DEC5C8] text-black rounded-3xl max-w-sm w-full p-6 border-2 border-black shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-urban text-2xl uppercase tracking-wide">Acceso Propietario</h3>
+                <button onclick="closeAdminLogin()" class="text-black/70 hover:text-black p-1">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <p class="text-xs font-semibold text-black/75 mb-3">Ingresa tu clave privada para subir o editar las fotos del catálogo:</p>
+            <input type="password" id="adminPasswordInput" placeholder="Clave secreta..." onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-4 py-3 rounded-xl bg-white border border-black/25 text-sm font-bold text-black outline-none focus:border-black">
+            <p id="adminLoginError" class="hidden text-red-700 text-xs font-bold mt-2">Clave incorrecta. Intenta de nuevo.</p>
+            <button onclick="verifyAdminPassword()" class="mt-4 w-full bg-black hover:bg-neutral-800 text-[#DEC5C8] font-bold uppercase text-xs tracking-wider py-3.5 rounded-xl transition-colors">
+                Entrar a Editar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar / Editar Referencia -->
+    <div id="editProductModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#DEC5C8] text-black rounded-3xl max-w-md w-full p-6 border-2 border-black shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="editFormTitle" class="font-urban text-2xl uppercase tracking-wide">Nueva Referencia</h3>
+                <button onclick="closeEditProductModal()" class="text-black/70 hover:text-black p-1">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-extrabold uppercase mb-1">Nombre / Referencia</label>
+                    <input type="text" id="editRefInput" placeholder="Ej: REF: Nike Air Force 1" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/25 text-sm font-bold outline-none focus:border-black">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold uppercase mb-1">Categoría</label>
+                    <select id="editCatInput" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/25 text-sm font-bold outline-none focus:border-black">
+                        <option value="Mujer y Hombre">Mujer y Hombre</option>
+                        <option value="Mujer">Mujer</option>
+                        <option value="Hombre">Hombre</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold uppercase mb-1">Descripción corta</label>
+                    <textarea id="editDescInput" rows="2" placeholder="Detalles del modelo..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/25 text-sm font-medium outline-none focus:border-black"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold uppercase mb-1">Foto del modelo</label>
+                    <input type="file" id="editFileInput" accept="image/*" class="w-full text-xs font-semibold bg-white p-2 rounded-xl border border-black/25">
+                </div>
+            </div>
+            <button onclick="saveProductForm()" class="mt-5 w-full bg-black hover:bg-neutral-800 text-[#DEC5C8] font-bold uppercase text-xs tracking-wider py-3.5 rounded-xl transition-colors">
+                Guardar Referencia
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1 (PORTADA / HERO): IMAGEN DE FONDO OPACA + TÍTULO URBANO     -->
+    <!-- ===================================================================== -->
+    <main id="catalogSections">
+                    <section class="bg-[#DEC5C8] text-black py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(1)">
+                                                <img src="01696ebf-9969-4151-8cba-ba9f03bbd197.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Air%20Force%201%20Kobe%20Red'" alt="REF: Nike Air Force 1 Kobe Red" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Air Force 1 Kobe Red
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(1)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(1)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(2)">
+                                                <img src="IMG_3013.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Adidas%20Forum%20Low%20White%2FBlack'" alt="REF: Adidas Forum Low White/Black" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Adidas Forum Low White/Black
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(2)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(2)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(3)">
+                                                <img src="IMG_3003.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Puma%20Speedcat%20Red%2FWhite'" alt="REF: Puma Speedcat Red/White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Puma Speedcat Red/White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(3)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(3)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(4)">
+                                                <img src="IMG_3004.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Puma%20Speedcat%20Black%2FWhite'" alt="REF: Puma Speedcat Black/White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Puma Speedcat Black/White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(4)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(4)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="bg-black text-white py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(5)">
+                                                <img src="f7f27a34-c7a6-4e61-a9f5-897ffc71d096.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20New%20Balance%201906A%20Grey%2FRed'" alt="REF: New Balance 1906A Grey/Red" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: New Balance 1906A Grey/Red
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(5)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(5)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(6)">
+                                                <img src="IMG_3014.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Mind%20001%20White'" alt="REF: Nike Mind 001 White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Mind 001 White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(6)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(6)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(7)">
+                                                <img src="809df1df-4bb2-4ec3-a79b-ee021ea3de4b.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20ASICS%20Gel-Kayano%2014%20Silver'" alt="REF: ASICS Gel-Kayano 14 Silver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: ASICS Gel-Kayano 14 Silver
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(7)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(7)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(8)">
+                                                <img src="IMG_3015.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Mind%20001%20Black'" alt="REF: Nike Mind 001 Black" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Mind 001 Black
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(8)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(8)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="bg-[#DEC5C8] text-black py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(9)">
+                                                <img src="db24a781-fdb2-4b3c-ac6a-56224d3d31cf.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Air%20Force%201%20Kobe%20White%2FRed'" alt="REF: Nike Air Force 1 Kobe White/Red" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Air Force 1 Kobe White/Red
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(9)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(9)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(10)">
+                                                <img src="93813cb5-b517-44b6-b0dc-42b9addafc6e.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Air%20Force%201%20Cream%2FCharcoal'" alt="REF: Nike Air Force 1 Cream/Charcoal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Air Force 1 Cream/Charcoal
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(10)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(10)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(11)">
+                                                <img src="IMG_2994.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Off-White%20Out%20Of%20Office%20White'" alt="REF: Off-White Out Of Office White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Off-White Out Of Office White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(11)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(11)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(12)">
+                                                <img src="IMG_2992.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Off-White%20Out%20Of%20Office%20Panda'" alt="REF: Off-White Out Of Office Panda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Off-White Out Of Office Panda
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(12)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(12)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="bg-black text-white py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(13)">
+                                                <img src="IMG_2991.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Off-White%20Out%20Of%20Office%20White%2FBlack'" alt="REF: Off-White Out Of Office White/Black" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Off-White Out Of Office White/Black
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(13)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(13)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(14)">
+                                                <img src="IMG_3018.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Skechers%20Uno%20Stand%20On%20Air%20Black'" alt="REF: Skechers Uno Stand On Air Black" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Skechers Uno Stand On Air Black
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(14)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(14)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(15)">
+                                                <img src="IMG_3017.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Skechers%20Uno%20Stand%20On%20Air%20White'" alt="REF: Skechers Uno Stand On Air White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Skechers Uno Stand On Air White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(15)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(15)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8] rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(16)">
+                                                <img src="IMG_3016.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Vans%20Knu%20Skool%20Black%2FWhite'" alt="REF: Vans Knu Skool Black/White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-[#DEC5C8] text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Mujer y Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Vans Knu Skool Black/White
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(16)" class="flex-1 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(16)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                            </div>
+                        </div>
+                    </section>
+                
+                    <section class="bg-[#DEC5C8] text-black py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(17)">
+                                                <img src="264bb370-9cf3-459b-8813-0c363c4278e9.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20New%20Balance%201906A%20Triple%20Black'" alt="REF: New Balance 1906A Triple Black" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: New Balance 1906A Triple Black
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(17)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(17)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(18)">
+                                                <img src="3e9715e6-ce0b-4098-8691-bb84c1cea01d.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Shox%20TL%20White%2FSilver'" alt="REF: Nike Shox TL White/Silver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Shox TL White/Silver
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(18)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(18)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                                    <article class="bg-white border-black/15 text-black hover:border-black rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(19)">
+                                                <img src="06cae14d-1c97-49ce-a375-a998e2c34415.jpeg" onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=REF%3A%20Nike%20Shox%20Ride%202%20Grey%2FOrange'" alt="REF: Nike Shox Ride 2 Grey/Orange" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                                <span class="absolute top-3.5 left-3.5 bg-black text-[#DEC5C8] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    Hombre
+                                                </span>
+                                                
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    REF: Nike Shox Ride 2 Grey/Orange
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            
+                                                <button onclick="quickInquire(19)" class="flex-1 bg-black text-[#DEC5C8] hover:bg-neutral-800 font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button onclick="openModal(19)" aria-label="Ver detalles" class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors">
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            
+                                        </div>
+                                    </article>
+                                
+                            </div>
+                        </div>
+                    </section>
+                </main>
+
+    <!-- Estado vacío cuando no hay resultados en la búsqueda -->
+    <div id="emptyState" class="hidden bg-black text-[#DEC5C8] py-20 px-4 text-center">
+        <div class="max-w-md mx-auto">
+            <i class="ph-bold ph-sneaker-move text-5xl mb-3"></i>
+            <h3 class="text-xl font-bold uppercase">No encontramos esa referencia</h3>
+            <p class="text-white/70 text-sm mt-1 mb-5">Intenta buscar con otro nombre o vuelve a ver toda la colección.</p>
+            <button onclick="resetFilters()" class="bg-[#DEC5C8] text-black font-bold uppercase text-xs tracking-wider px-6 py-3 rounded-xl hover:bg-white transition-colors">
+                Ver todo el catálogo
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN FINAL DEL CATÁLOGO: CONTACTO DIRECTO Y REDES SOCIALES         -->
+    <!-- ===================================================================== -->
+    <section class="bg-black text-[#DEC5C8] py-16 border-t border-white/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#DEC5C8]/70">Atención Personalizada</span>
+            <h2 class="font-urban text-3xl sm:text-4xl uppercase tracking-wide text-white mt-2">
+                ¿Te gustó alguna referencia?
+            </h2>
+            <p class="text-white/80 text-sm sm:text-base max-w-xl mx-auto mt-3 mb-8">
+                Escríbenos por WhatsApp con la referencia que deseas o síguenos en nuestras redes sociales para ver los últimos lanzamientos.
+            </p>
+
+            <!-- Botones de Contacto (Los dos números) -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-10">
+                <a href="https://wa.me/573203065284" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#DEC5C8] text-black hover:bg-white font-bold uppercase tracking-wider px-8 py-4 rounded-2xl transition-transform active:scale-95 text-sm">
+                    <i class="ph-bold ph-whatsapp-logo text-xl"></i>
+                    <span>WhatsApp 1: 320 306 5284</span>
+                </a>
+                <a href="https://wa.me/573507948884" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-neutral-900 text-[#DEC5C8] hover:bg-neutral-800 border border-[#DEC5C8]/40 font-bold uppercase tracking-wider px-8 py-4 rounded-2xl transition-transform active:scale-95 text-sm">
+                    <i class="ph-bold ph-whatsapp-logo text-[#25D366] text-xl"></i>
+                    <span>WhatsApp 2: 350 794 8884</span>
+                </a>
+            </div>
+
+            <!-- Redes Sociales al final del catálogo -->
+            <div class="pt-8 border-t border-white/10">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/60 mb-5">Síguenos en nuestras redes sociales</p>
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-white/10 hover:bg-[#DEC5C8] text-white hover:text-black px-5 py-3 rounded-2xl font-bold text-sm transition-all">
+                        <i class="ph-bold ph-instagram-logo text-xl"></i>
+                        <span>@jaanshoes</span>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-white/10 hover:bg-[#DEC5C8] text-white hover:text-black px-5 py-3 rounded-2xl font-bold text-sm transition-all">
+                        <i class="ph-bold ph-tiktok-logo text-xl"></i>
+                        <span>@jaanshoes</span>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 bg-white/10 hover:bg-[#DEC5C8] text-white hover:text-black px-5 py-3 rounded-2xl font-bold text-sm transition-all">
+                        <i class="ph-bold ph-facebook-logo text-xl"></i>
+                        <span>Jaan Shoes</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE VISTA RÁPIDA (SOLO FOTO Y REFERENCIA, SIN TALLAS NI PRECIOS)  -->
+    <!-- ===================================================================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#DEC5C8] text-black rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-2 border-black transform transition-all">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Imagen del producto -->
+                <div class="bg-black p-5 flex items-center justify-center relative">
+                    <img id="modalImg" src="" alt="Detalle de referencia" class="w-full h-64 md:h-72 object-cover rounded-2xl">
+                    <span id="modalCategoryBadge" class="absolute top-8 left-8 bg-[#DEC5C8] text-black text-xs font-bold uppercase px-3 py-1 rounded-full shadow"></span>
+                </div>
+
+                <!-- Información de la Referencia (Tipografía clara y legible) -->
+                <div class="p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-black/60">Referencia</span>
+                            <button onclick="closeModal()" class="text-black/70 hover:text-black p-1 rounded-lg transition-colors" aria-label="Cerrar">
+                                <i class="ph-bold ph-x text-xl"></i>
+                            </button>
+                        </div>
+                        <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold uppercase text-black mt-1 leading-snug tracking-tight"></h3>
+                        <p id="modalDesc" class="text-black/80 text-sm mt-4 leading-relaxed font-medium"></p>
+                    </div>
+
+                    <div class="mt-8 space-y-2.5">
+                        <button onclick="inquireSingleWhatsApp('573203065284')" class="w-full bg-black hover:bg-neutral-800 text-[#DEC5C8] font-bold uppercase tracking-wider py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-[#25D366] text-lg"></i>
+                            Consultar (320 306 5284)
+                        </button>
+                        <button onclick="inquireSingleWhatsApp('573507948884')" class="w-full bg-white/85 hover:bg-white text-black border border-black/25 font-bold uppercase tracking-wider py-3 px-5 rounded-xl transition-all flex items-center justify-center gap-2 text-xs">
+                            <i class="ph-bold ph-whatsapp-logo text-[#25D366] text-lg"></i>
+                            Consultar (350 794 8884)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BURBUJA FLOTANTE DE WHATSAPP PERMANENTE                               -->
+    <!-- ===================================================================== -->
+    <a href="https://wa.me/573203065284?text=Hola%20Jaan%20Shoes,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20referencias." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" class="whatsapp-pulse fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20bd5a] text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group">
+        <i class="ph-fill ph-whatsapp-logo text-3xl sm:text-4xl"></i>
+        <span class="hidden md:block absolute right-20 bg-black text-[#DEC5C8] border border-[#DEC5C8]/40 text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+            ¡Escríbenos aquí!
+        </span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA (FOOTER)                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-[#DEC5C8] text-black border-t border-black/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="font-urban text-2xl uppercase tracking-wider">Jaan Shoes</span>
+                </div>
+                <p class="text-black/80 text-xs sm:text-sm font-semibold text-center">
+                    © 2026 Jaan Shoes. Todos los derechos reservados.
+                </p>
+                <div class="flex gap-4 text-black">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity" aria-label="Instagram"><i class="ph-bold ph-instagram-logo text-2xl"></i></a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity" aria-label="TikTok"><i class="ph-bold ph-tiktok-logo text-2xl"></i></a>
+                    <a href="https://wa.me/573203065284" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT DEL CATÁLOGO                                        -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // CLAVE PRIVADA DE ADMINISTRADOR
+        // =========================================================================
+        const ADMIN_PASSWORD = "26532653";
+        let isAdminMode = false;
+        let editingProductId = null;
+
+        // =========================================================================
+        // BASE DE DATOS DEL CATÁLOGO CON TUS FOTOS REALES
+        // =========================================================================
+        let products = [
+          {
+                    "id": 1,
+                    "reference": "REF: Nike Air Force 1 Kobe Red",
+                    "category": "Hombre",
+                    "image": "01696ebf-9969-4151-8cba-ba9f03bbd197.jpeg",
+                    "description": "Edición especial en textura roja con Swoosh crema y detalles exclusivos."
+          },
+          {
+                    "id": 2,
+                    "reference": "REF: Adidas Forum Low White/Black",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3013.jpeg",
+                    "description": "Silueta clásica blanca con franjas negras y correa ajustable."
+          },
+          {
+                    "id": 3,
+                    "reference": "REF: Puma Speedcat Red/White",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3003.jpeg",
+                    "description": "Diseño deportivo de perfil bajo en gamuza roja con detalles dorados."
+          },
+          {
+                    "id": 4,
+                    "reference": "REF: Puma Speedcat Black/White",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3004.jpeg",
+                    "description": "Clásico perfil bajo en gamuza negra con franja blanca lateral."
+          },
+          {
+                    "id": 5,
+                    "reference": "REF: New Balance 1906A Grey/Red",
+                    "category": "Hombre",
+                    "image": "f7f27a34-c7a6-4e61-a9f5-897ffc71d096.jpeg",
+                    "description": "Estilo técnico urbano en tonos gris metálico con acentos rojos."
+          },
+          {
+                    "id": 6,
+                    "reference": "REF: Nike Mind 001 White",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3014.jpeg",
+                    "description": "Diseño futurista ultraligero en blanco con nodos de confort."
+          },
+          {
+                    "id": 7,
+                    "reference": "REF: ASICS Gel-Kayano 14 Silver",
+                    "category": "Mujer y Hombre",
+                    "image": "809df1df-4bb2-4ec3-a79b-ee021ea3de4b.jpeg",
+                    "description": "Estética retro-running en malla blanca y detalles plateados."
+          },
+          {
+                    "id": 8,
+                    "reference": "REF: Nike Mind 001 Black",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3015.jpeg",
+                    "description": "Versión negro mate de alto confort con nodos naranjas en la suela."
+          },
+          {
+                    "id": 9,
+                    "reference": "REF: Nike Air Force 1 Kobe White/Red",
+                    "category": "Hombre",
+                    "image": "db24a781-fdb2-4b3c-ac6a-56224d3d31cf.jpeg",
+                    "description": "Acabado blanco texturizado con Swoosh y suela en rojo intenso."
+          },
+          {
+                    "id": 10,
+                    "reference": "REF: Nike Air Force 1 Cream/Charcoal",
+                    "category": "Mujer y Hombre",
+                    "image": "93813cb5-b517-44b6-b0dc-42b9addafc6e.jpeg",
+                    "description": "Combinación sofisticada en tono crema con detalles en gris oscuro."
+          },
+          {
+                    "id": 11,
+                    "reference": "REF: Off-White Out Of Office White",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_2994.jpeg",
+                    "description": "Diseño urbano totalmente blanco con suela translúcida color caramelo y etiqueta clásica."
+          },
+          {
+                    "id": 12,
+                    "reference": "REF: Off-White Out Of Office Panda",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_2992.jpeg",
+                    "description": "Combinación clásica en cuero blanco y negro con flecha lateral y suela translúcida."
+          },
+          {
+                    "id": 13,
+                    "reference": "REF: Off-White Out Of Office White/Black",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_2991.jpeg",
+                    "description": "Base blanca minimalista con flecha negra contrastante y detalles traseros en negro."
+          },
+          {
+                    "id": 14,
+                    "reference": "REF: Skechers Uno Stand On Air Black",
+                    "category": "Mujer",
+                    "image": "IMG_3018.jpeg",
+                    "description": "Comodidad total en negro mate con cámara de aire visible y suela de goma caramelo."
+          },
+          {
+                    "id": 15,
+                    "reference": "REF: Skechers Uno Stand On Air White",
+                    "category": "Mujer",
+                    "image": "IMG_3017.jpeg",
+                    "description": "Estilo limpio en blanco total con plataforma cómoda, cámara de aire y suela caramelo."
+          },
+          {
+                    "id": 16,
+                    "reference": "REF: Vans Knu Skool Black/White",
+                    "category": "Mujer y Hombre",
+                    "image": "IMG_3016.jpeg",
+                    "description": "Silueta skate ancha con lengüeta acolchada, cordones gruesos y banda lateral 3D."
+          },
+          {
+                    "id": 17,
+                    "reference": "REF: New Balance 1906A Triple Black",
+                    "category": "Hombre",
+                    "image": "264bb370-9cf3-459b-8813-0c363c4278e9.jpeg",
+                    "description": "Estética técnica totalmente negra con acabados metálicos oscuros y máxima amortiguación."
+          },
+          {
+                    "id": 18,
+                    "reference": "REF: Nike Shox TL White/Silver",
+                    "category": "Hombre",
+                    "image": "3e9715e6-ce0b-4098-8691-bb84c1cea01d.jpeg",
+                    "description": "Diseño icónico con columnas de amortiguación completas en blanco y detalles plateados."
+          },
+          {
+                    "id": 19,
+                    "reference": "REF: Nike Shox Ride 2 Grey/Orange",
+                    "category": "Hombre",
+                    "image": "06cae14d-1c97-49ce-a375-a998e2c34415.jpeg",
+                    "description": "Malla transpirable en tono gris claro con columnas traseras y Swoosh naranja vibrante."
+          }
+];
+
+        // Estado de la aplicación
+        let currentCategory = 'Todos';
+        let currentSearch = '';
+        let selectedProduct = null;
+
+        // Inicializar al cargar la página (Recupera cambios guardados en este navegador si existen)
+        window.onload = function () {
+            const savedProducts = localStorage.getItem('jaan_shoes_products');
+            const savedHero = localStorage.getItem('jaan_shoes_hero');
+            if (savedProducts) {
+                try { products = JSON.parse(savedProducts); } catch (e) {}
+            }
+            if (savedHero) {
+                document.getElementById('heroBgImage').src = savedHero;
+            }
+            renderCatalog();
+        };
+
+        // =========================================================================
+        // FUNCIONES PRIVADAS DE EDICIÓN (SOLO PARA TI)
+        // =========================================================================
+        function promptAdminAccess() {
+            if (isAdminMode) return;
+            document.getElementById('adminLoginError').classList.add('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword() {
+            const input = document.getElementById('adminPasswordInput').value;
+            if (input === ADMIN_PASSWORD) {
+                isAdminMode = true;
+                closeAdminLogin();
+                document.getElementById('adminBar').classList.remove('hidden');
+                renderCatalog();
+            } else {
+                document.getElementById('adminLoginError').classList.remove('hidden');
+            }
+        }
+
+        function exitAdminMode() {
+            isAdminMode = false;
+            document.getElementById('adminBar').classList.add('hidden');
+            renderCatalog();
+        }
+
+        // Comprimir y convertir imagen seleccionada a formato incrustable
+        function processImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxDim) {
+                        height *= maxDim / width;
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width *= maxDim / height;
+                        height = maxDim;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.85));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadProductPhoto(productId, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            processImageFile(file, (dataUrl) => {
+                const item = products.find(p => p.id === productId);
+                if (item) {
+                    item.image = dataUrl;
+                    saveToLocal();
+                    renderCatalog();
+                }
+            });
+        }
+
+        function uploadHeroImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            processImageFile(file, (dataUrl) => {
+                document.getElementById('heroBgImage').src = dataUrl;
+                try { localStorage.setItem('jaan_shoes_hero', dataUrl); } catch (e) {}
+            });
+        }
+
+        function openNewProductForm() {
+            editingProductId = null;
+            document.getElementById('editFormTitle').textContent = "Nueva Referencia";
+            document.getElementById('editRefInput').value = "REF: ";
+            document.getElementById('editCatInput').value = "Mujer y Hombre";
+            document.getElementById('editDescInput').value = "";
+            document.getElementById('editFileInput').value = "";
+            document.getElementById('editProductModal').classList.remove('hidden');
+        }
+
+        function openEditProductForm(productId) {
+            const item = products.find(p => p.id === productId);
+            if (!item) return;
+            editingProductId = productId;
+            document.getElementById('editFormTitle').textContent = "Editar Referencia";
+            document.getElementById('editRefInput').value = item.reference;
+            document.getElementById('editCatInput').value = item.category;
+            document.getElementById('editDescInput').value = item.description;
+            document.getElementById('editFileInput').value = "";
+            document.getElementById('editProductModal').classList.remove('hidden');
+        }
+
+        function closeEditProductModal() {
+            document.getElementById('editProductModal').classList.add('hidden');
+        }
+
+        function saveProductForm() {
+            const ref = document.getElementById('editRefInput').value.trim();
+            const cat = document.getElementById('editCatInput').value;
+            const desc = document.getElementById('editDescInput').value.trim();
+            const file = document.getElementById('editFileInput').files[0];
+
+            if (!ref) return;
+
+            const finalizeSave = (imgSrc) => {
+                if (editingProductId) {
+                    const item = products.find(p => p.id === editingProductId);
+                    if (item) {
+                        item.reference = ref;
+                        item.category = cat;
+                        item.description = desc || item.description;
+                        if (imgSrc) item.image = imgSrc;
+                    }
+                } else {
+                    const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+                    products.unshift({
+                        id: newId,
+                        reference: ref,
+                        category: cat,
+                        image: imgSrc || "https://placehold.co/600x600/111111/DEC5C8?text=" + encodeURIComponent(ref),
+                        description: desc || "Referencia exclusiva disponible en Jaan Shoes."
+                    });
+                }
+                saveToLocal();
+                closeEditProductModal();
+                renderCatalog();
+            };
+
+            if (file) {
+                processImageFile(file, finalizeSave);
+            } else {
+                finalizeSave(null);
+            }
+        }
+
+        function deleteProduct(productId) {
+            products = products.filter(p => p.id !== productId);
+            saveToLocal();
+            renderCatalog();
+        }
+
+        function saveToLocal() {
+            try {
+                localStorage.setItem('jaan_shoes_products', JSON.stringify(products));
+            } catch (e) {}
+        }
+
+        // Genera y descarga un archivo index.html nuevo con todas tus fotos ya guardadas dentro
+        function exportUpdatedHTML() {
+            const wasAdmin = isAdminMode;
+            isAdminMode = false;
+            document.getElementById('adminBar').classList.add('hidden');
+            renderCatalog();
+
+            let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const productsJson = JSON.stringify(products, null, 12);
+            docHtml = docHtml.replace(/let products = \[[\s\S]*?\];/, `let products = ${productsJson};`);
+
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (wasAdmin) {
+                isAdminMode = true;
+                document.getElementById('adminBar').classList.remove('hidden');
+                renderCatalog();
+            }
+        }
+
+        // Renderizar tarjetas del catálogo con franjas alternadas (Rosado / Negro)
+        function renderCatalog() {
+            const container = document.getElementById('catalogSections');
+            const emptyState = document.getElementById('emptyState');
+            const productCount = document.getElementById('productCount');
+
+            // Filtrar por categoría (Todos, Mujer, Hombre) y búsqueda por referencia
+            const filtered = products.filter(item => {
+                const matchesCategory = 
+                    currentCategory === 'Todos' || 
+                    item.category.toLowerCase().includes(currentCategory.toLowerCase());
+                const matchesSearch = 
+                    item.reference.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            productCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'referencia' : 'referencias'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Dividir productos en bloques de 4 para alternar fondo rosado y negro
+            const chunkSize = 4;
+            let html = '';
+
+            for (let i = 0; i < filtered.length; i += chunkSize) {
+                const chunk = filtered.slice(i, i + chunkSize);
+                const isPinkSection = (i / chunkSize) % 2 === 0;
+
+                const sectionBg = isPinkSection ? 'bg-[#DEC5C8] text-black' : 'bg-black text-white';
+                const cardBg = isPinkSection 
+                    ? 'bg-white border-black/15 text-black hover:border-black' 
+                    : 'bg-neutral-900 border-white/15 text-white hover:border-[#DEC5C8]';
+                const tagStyle = isPinkSection
+                    ? 'bg-black text-[#DEC5C8]'
+                    : 'bg-[#DEC5C8] text-black';
+                const btnStyle = isPinkSection
+                    ? 'bg-black text-[#DEC5C8] hover:bg-neutral-800'
+                    : 'bg-[#DEC5C8] text-black hover:bg-white';
+
+                html += `
+                    <section class="${sectionBg} py-12 sm:py-16 transition-colors">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                                ${chunk.map(product => `
+                                    <article class="${cardBg} rounded-3xl overflow-hidden border-2 transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between group">
+                                        <div>
+                                            <!-- Imagen clicable para abrir detalle -->
+                                            <div class="relative aspect-square overflow-hidden bg-neutral-800 cursor-pointer" onclick="openModal(${product.id})">
+                                                <img 
+                                                    src="${product.image}" 
+                                                    onerror="this.src='https://placehold.co/600x600/111111/DEC5C8?text=${encodeURIComponent(product.reference)}'"
+                                                    alt="${product.reference}" 
+                                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                                >
+                                                <span class="absolute top-3.5 left-3.5 ${tagStyle} text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                                                    ${product.category}
+                                                </span>
+                                                ${isAdminMode ? `
+                                                    <label onclick="event.stopPropagation()" class="absolute bottom-3 right-3 cursor-pointer bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-extrabold uppercase px-3 py-2 rounded-xl shadow-lg flex items-center gap-1.5">
+                                                        <i class="ph-bold ph-camera text-base"></i>
+                                                        <span>Subir Foto</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="uploadProductPhoto(${product.id}, event)">
+                                                    </label>
+                                                ` : ''}
+                                            </div>
+
+                                            <!-- Únicamente la Referencia en tipografía limpia y legible -->
+                                            <div class="p-5 pb-3">
+                                                <h3 class="font-bold text-base sm:text-lg uppercase tracking-tight leading-snug">
+                                                    ${product.reference}
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botones de acción en la tarjeta -->
+                                        <div class="p-5 pt-2 flex items-center gap-2">
+                                            ${isAdminMode ? `
+                                                <button 
+                                                    onclick="openEditProductForm(${product.id})" 
+                                                    class="flex-1 bg-amber-400 hover:bg-amber-300 text-black font-bold uppercase text-xs tracking-wider py-3 px-3 rounded-xl transition-all flex items-center justify-center gap-1"
+                                                >
+                                                    <i class="ph-bold ph-pencil-simple text-base"></i>
+                                                    <span>Editar</span>
+                                                </button>
+                                                <button 
+                                                    onclick="deleteProduct(${product.id})" 
+                                                    aria-label="Eliminar referencia"
+                                                    class="p-3 rounded-xl bg-red-600 hover:bg-red-500 text-white transition-colors"
+                                                >
+                                                    <i class="ph-bold ph-trash text-base"></i>
+                                                </button>
+                                            ` : `
+                                                <button 
+                                                    onclick="quickInquire(${product.id})" 
+                                                    class="flex-1 ${btnStyle} font-bold uppercase text-xs tracking-wider py-3 px-4 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                                                >
+                                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                                    <span>Consultar</span>
+                                                </button>
+                                                <button 
+                                                    onclick="openModal(${product.id})" 
+                                                    aria-label="Ver detalles"
+                                                    class="p-3 rounded-xl border border-current/20 hover:bg-current/10 transition-colors"
+                                                >
+                                                    <i class="ph-bold ph-eye text-base"></i>
+                                                </button>
+                                            `}
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Filtrar por categoría (Todos, Mujer, Hombre)
+        function filterCategory(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.textContent.trim() === category) {
+                    btn.className = 'category-btn active bg-black text-[#DEC5C8] px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all shadow-sm';
+                } else {
+                    btn.className = 'category-btn bg-white/70 text-black hover:bg-black hover:text-[#DEC5C8] border border-black/20 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all';
+                }
+            });
+
+            renderCatalog();
+        }
+
+        // Búsqueda en tiempo real sincronizada entre barra desktop y móvil
+        function handleSearch(value) {
+            currentSearch = value;
+            const desktopInput = document.getElementById('searchInput');
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (desktopInput && desktopInput.value !== value) desktopInput.value = value;
+            if (mobileInput && mobileInput.value !== value) mobileInput.value = value;
+            renderCatalog();
+        }
+
+        // Restablecer filtros
+        function resetFilters() {
+            currentSearch = '';
+            const desktopInput = document.getElementById('searchInput');
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (desktopInput) desktopInput.value = '';
+            if (mobileInput) mobileInput.value = '';
+            filterCategory('Todos');
+        }
+
+        // Abrir Modal de Vista Rápida (Solo foto y referencia)
+        function openModal(productId) {
+            selectedProduct = products.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            document.getElementById('modalImg').src = selectedProduct.image;
+            document.getElementById('modalCategoryBadge').textContent = selectedProduct.category;
+            document.getElementById('modalTitle').textContent = selectedProduct.reference;
+            document.getElementById('modalDesc').textContent = selectedProduct.description;
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        // Cerrar Modal
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+            selectedProduct = null;
+        }
+
+        // Consultar directamente desde la tarjeta por WhatsApp
+        function quickInquire(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const message = `Hola Jaan Shoes, me interesa consultar disponibilidad de la siguiente referencia:\n• ${product.reference} (${product.category})`;
+            window.open(`https://wa.me/573203065284?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Consultar una sola referencia directamente por WhatsApp desde el modal
+        function inquireSingleWhatsApp(phoneNumber = '573203065284') {
+            if (!selectedProduct) return;
+            const message = `Hola Jaan Shoes, me interesa consultar disponibilidad de la siguiente referencia:\n• ${selectedProduct.reference} (${selectedProduct.category})`;
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Cerrar modal al hacer clic fuera del cuadro
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+
+</body></html>
